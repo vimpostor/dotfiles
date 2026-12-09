@@ -18,7 +18,7 @@ CACHE_DIR="$CACHE_BASE/xochitl"
 CROP="$CACHE_BASE/crop"
 PREFIX=""
 PREFIX_DIRS=()
-SSH_HOST=""
+SSH_HOST="10.11.99.1"
 
 set -e
 uuid() {
@@ -76,7 +76,7 @@ while getopts $ARGS OPT; do
 		;;
 	s)
 		SSH_HOST="$OPTARG"
-		[ "$SSH_HOST" == 'auto' ] && SSH_HOST="10.11.99.1"
+		[ "$SSH_HOST" == 'none' ] && SSH_HOST=""
 		;;
 	:)
 		echo "Error: -$OPT requires an argument"
